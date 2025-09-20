@@ -1,0 +1,76 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #fff;
+  --primary: #0b74ff;
+  --muted: #6b7280;
+  --accent: #ffc107;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#111}
+header{
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;background:linear-gradient(90deg,var(--primary),#2b9bff);
+  color:white;position:sticky;top:0;z-index:40;
+}
+header .btn{background:rgba(255,255,255,0.12);border:none;padding:8px;border-radius:8px;color:white}
+.title{font-weight:600}
+
+main{display:flex;flex-direction:column;align-items:stretch;flex:1;overflow:hidden;padding:8px}
+.viewer-container{
+  flex:1;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:8px;border-radius:10px;
+}
+.pageCanvas{
+  display:block;
+  margin:8px auto;
+  box-shadow:0 6px 18px rgba(8,22,50,0.06);
+  border-radius:6px;
+  background:white;
+}
+
+/* text layer sits above canvas for selection/highlights */
+.textlayer-container{
+  position:absolute;top:64px;left:0;right:0;bottom:76px;pointer-events:none;
+}
+.textLayer{
+  position:relative;pointer-events:auto;
+}
+.textLayer span{
+  white-space:pre-wrap;
+  cursor:text;
+}
+
+/* highlight span */
+.highlight {
+  background: rgba(255,235,59,0.6);
+  border-radius:2px;
+}
+
+/* now reading footer / mini player */
+#miniPlayer{
+  height:76px;background:var(--card);display:flex;flex-direction:column;gap:6px;padding:8px;border-top:1px solid #eee;
+  position:sticky;bottom:0;
+}
+#miniPlayer .controls { display:flex;align-items:center;gap:12px;justify-content:center; }
+#miniPlayer button { background:none;border:none;font-size:20px;cursor:pointer;color:var(--primary) }
+#nowReading{font-size:13px;color:var(--muted);text-align:center}
+
+/* selection menu */
+.selection-menu{
+  position:fixed;background:white;border-radius:8px;padding:6px;box-shadow:0 6px 18px rgba(2,6,23,0.12);z-index:1000;
+}
+.selection-menu.hidden{display:none}
+.selection-menu button{background:none;border:none;padding:6px;font-size:14px;cursor:pointer}
+
+/* small */
+input[type="range"]{width:120px}
+
+/* responsive for small screens */
+@media (max-width:420px){
+  header{padding:6px}
+  #miniPlayer{height:96px}
+}

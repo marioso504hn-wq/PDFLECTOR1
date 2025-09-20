@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>PDF Reader Mobile — PWA</title>
+
+  <!-- PDF.js (release) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.9.179/pdf.min.js"></script>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b74ff" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="top-left">
+      <button id="openPdfBtn" class="btn">📂 Abrir PDF</button>
+      <input id="fileInput" type="file" accept="application/pdf" style="display:none" />
+    </div>
+    <div class="title">📖 Lector PDF Móvil</div>
+    <div class="top-right">
+      <button id="toggleTtsBtn" class="btn">🔊 TTS</button>
+      <button id="settingsBtn" class="btn">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="viewerContainer" class="viewer-container">
+      <!-- Canvas pages will be appended here -->
+    </div>
+
+    <div id="textLayerContainer" class="textlayer-container"></div>
+  </main>
+
+  <footer id="miniPlayer">
+    <div id="nowReading">— No hay lectura —</div>
+    <div class="controls">
+      <button id="prevBtn">⏮</button>
+      <button id="playPauseBtn">▶</button>
+      <button id="nextBtn">⏭</button>
+      <input id="voiceRate" type="range" min="0.5" max="2.0" step="0.1" value="1" title="Velocidad de voz" />
+    </div>
+  </footer>
+
+  <!-- Context menu for selection -->
+  <div id="selectionMenu" class="selection-menu hidden">
+    <button id="lookupBtn">🔍 Buscar</button>
+    <button id="highlightBtn">✳️ Resaltar</button>
+    <button id="bookmarkBtn">🔖 Marcar</button>
+  </div>
+
+  <audio id="audio" hidden></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
